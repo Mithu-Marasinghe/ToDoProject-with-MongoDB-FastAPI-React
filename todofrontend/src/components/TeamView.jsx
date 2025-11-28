@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import findTeams from "../lib/findTeams";
-import createTeam, { deleteTeam } from "../lib/createTeam";
+import { createTeam, deleteTeam, findTeams } from "../lib/teamdata";
 import { useNavigate } from "react-router-dom";
+import { confirmInvite } from "../lib/invitation";
 
 export default function TeamsView({ user_id }) {
     const [teams, setTeams] = useState([]);
     const [newTeamName, setNewTeamName] = useState("");
     const [shouldRefresh, setShouldRefresh] = useState(false);
+    const [joinToken, setJoinToken] = useState("");
+    const [tokenError, setTokenError] = useState("");
 
     const navigate = useNavigate();
 
@@ -32,26 +34,53 @@ export default function TeamsView({ user_id }) {
         }
     }
 
+    const handleJoin = async(e) => {
+        e.preventDefault();
+
+        if (joinToken != "") {
+            const res = await confirmInvite(joinToken, user_id);
+            if (res.message) {
+                setTokenError(res.message);
+            }
+            setShouldRefresh(!shouldRefresh); 
+        } else {
+            setTokenError("Please Enter a Code");
+        }
+    }
+
     return (
-        <div>
+        <div className="teams-container">
             <h2>Welcome {user_id}</h2>
-            <form onSubmit={handleSubmit}>
-                <input name="teamName" onChange={(e) => setNewTeamName(e.target.value)} value={newTeamName} placeholder="Enter Team Name" />
-                <button type="submit">Create Team</button>
-            </form>
+            <div className="create-join-forms">
+                <form className="create-form" onSubmit={handleSubmit}>
+                    <input name="teamName" onChange={(e) => setNewTeamName(e.target.value)} value={newTeamName} placeholder="Enter Team Name" />
+                    <button className="submit-button" type="submit">Create Team</button>
+                </form>
+                
+                <form className="create-form" onSubmit={handleJoin}>
+                    <input name="joinToken" onChange={(e) => setJoinToken(e.target.value)} value={joinToken} placeholder="Enter Code" />
+                    {(tokenError) && <p>{tokenError}</p>}
+                    <button className="submit-button" type="submit">Join Team</button>
+                </form>
+            </div>
+            
             <h2>Your Teams</h2>
-            {teams.map((team, index) => (
-                <div key={index}>
-                    {team.name} <br />
-                    <button onClick={() => {
-                        navigate(`/teamlist?team_id=${team._id}`);
-                    }}>View</button>
-                    <button onClick={() => {
-                        deleteTeam(team._id);
-                        setShouldRefresh(!shouldRefresh);
-                        }}>Delete</button>
-                </div>
-            ))}
+            <div className="team-view">
+                {teams.map((team, index) => (
+                    <div className="single-team" key={index}>
+                        {team.name} <br />
+                        <div className="button-container">
+                            <button className="view-button" onClick={() => {
+                                navigate(`/teamlist?team_id=${team._id}`);
+                            }}>View</button>
+                            <button className="delete-button" onClick={() => {
+                                deleteTeam(team._id);
+                                setShouldRefresh(!shouldRefresh);
+                                }}>Delete</button>
+                        </div>
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }

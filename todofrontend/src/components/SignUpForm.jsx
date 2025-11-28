@@ -1,5 +1,5 @@
 import { useState } from "react";
-import signup from "../lib/signupFunc";
+import { signup } from "../lib/authdata";
 import { useNavigate } from "react-router-dom";
 
 export default function SignUpForm() {
@@ -13,17 +13,32 @@ export default function SignUpForm() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (password == "") {
+            setMessage("Please enter a password")
+            return;
+        } else if (confirmPassword == "") {
+            setMessage("Please confirm your password")
+            return;
+        }
+
         const result = await signup(email, password, confirmPassword);
 
         if (result.message) {
-            setMessage(result.message);
+            if (result.message === "User registered successfully") {
+                setMessage(result.message + "...");
+                setTimeout(() => {
+                    navigate("/auth/login");
+                }, 2000);
+            } else {
+                setMessage(result.message);
+            }
         } else if (result.detail) {
-            setMessage(result.detail);
+            setMessage("Invalid Email Format");
         }
     };
     
-    return (<div>
-    <form onSubmit={handleSubmit}>
+    return (<div className="auth-container">
+    <form className="auth-form" onSubmit={handleSubmit}>
         <h2>Sign Up</h2><br />
         
         <label>Email:</label>
@@ -38,13 +53,13 @@ export default function SignUpForm() {
         <input name="confirm_password" type="password" placeholder="Repeat Password" value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}/> <br />
 
-        <button type="submit">Sign Up</button>
+        <button type="submit" className="submit-button">Sign Up</button>
         
-        <p>{JSON.stringify(message)}</p>
+        <p className="error-message">{message}</p>
 
-        <p>
+        <p className="auth-external-link">
             Already have an account?
-            <button type="button" onClick={() => navigate("/auth/login")}>Log in Here!</button>
+            <button type="button" className="link-button" onClick={() => navigate("/auth/login")}>Log in Here!</button>
         </p>
     </form>
     </div>

@@ -28,3 +28,7 @@ class Task(BaseModel):
 class DeleteTask(BaseModel):
     teamId: str
     index: int
+
+class Token(BaseModel):
+    token: str
+    userId: str

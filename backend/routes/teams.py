@@ -3,7 +3,7 @@ from database import db
 from models import Team, User, TeamId
 from bson import ObjectId
 
-router = APIRouter(prefix="/teams", tags=["Auth"])
+router = APIRouter(prefix="/teams", tags=["Teams"])
 
 
 @router.post("/getTeams")

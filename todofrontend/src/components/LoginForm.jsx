@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom"
-import login from "../lib/loginFunc";
+import { login } from "../lib/authdata";
 import { useEffect, useState } from "react";
 
 export default function LoginForm() {
@@ -17,7 +17,11 @@ export default function LoginForm() {
         if (result.message) {
             setMessage(result.message);
         } else if (result.detail) {
-            setMessage(result.detail);
+            if (Array.isArray(result.detail)) {
+                setMessage(result.detail[0].msg);
+            } else {
+                setMessage(result.detail);
+            }
         }
 
         if (result.message === "Login successful") {
@@ -25,8 +29,8 @@ export default function LoginForm() {
         }
     };
 
-    return (<div>
-    <form onSubmit={handleSubmit}>
+    return (<div className="auth-container">
+    <form onSubmit={handleSubmit} className="auth-form">
         <h2>Log In</h2><br />
         
         <label>Email:</label>
@@ -37,11 +41,13 @@ export default function LoginForm() {
         <input name="password" type="password" values={password} placeholder="Enter Password" 
             onChange={(e) => setPassword(e.target.value)}/><br />
 
-        <button type="submit">Log In</button>
+        <button type="submit" className="submit-button">Log In</button>
 
-        <p>
+        <p className="error-message">{message}</p>
+
+        <p className="auth-external-link">
             New to App?
-            <button type="button" onClick={() => navigate("/auth/signup")}>Sign Up Here!</button>
+            <button className="link-button" type="button" onClick={() => navigate("/auth/signup")}>Sign Up Here!</button>
         </p>
     </form>
     </div>

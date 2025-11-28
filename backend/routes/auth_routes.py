@@ -11,11 +11,11 @@ async def signup(data: Signup):
     MAX_PASSWORD_BYTES = 72
     try:
         if data.password != data.confirm_password:
-            raise HTTPException(status_code=400, detail="Passwords do not match")
+            return {"message": "Passwords do not match"}
         
         existing = await db.users.find_one({"email": data.email})
         if existing:
-            raise HTTPException(status_code=400, detail="Account already exists")
+            return {"message": "Email is already linked to an account"}
 
         hashed = hash_password(data.password)
 

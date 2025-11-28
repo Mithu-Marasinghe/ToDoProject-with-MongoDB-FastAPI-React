@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import {useSearchParams } from "react-router-dom";
 import TeamView from "../components/TeamView";
-import findTeams from "../lib/findTeams";
 
 export default function TeamsPage() {
     const [searchParams] = useSearchParams();

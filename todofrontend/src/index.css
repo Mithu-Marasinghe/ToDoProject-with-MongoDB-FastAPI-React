@@ -1,5 +1,241 @@
-/* @import "tailwindcss"
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f4f4f9;
+}
 
-.h2 {
-    font-size: 12px;
-} */
+
+.auth-form {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 5%;
+    box-shadow: 0 5px 30px 2px rgba(0, 0, 0, 0.196);
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+
+.auth-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.error-message {
+    text-align: center;
+    color: red;
+}
+
+.submit-button {
+    margin-top: 10px;
+    padding: 12px;
+    background: #4a6bf7;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-button:hover {
+    background: #3a56d4;
+}
+
+.auth-external-link {
+    text-align: center;
+    margin-top: 5px;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: #4a6bf7;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 5px;
+    padding: 0;
+}
+
+body {
+    margin: 0;   
+    background-color: #f4f4f9;
+    font-family: Arial, sans-serif;
+}
+
+
+
+
+
+
+.teams-container {
+    padding: 20px 40px;
+    min-height: 100vh;
+}
+
+.create-join-forms {
+    display: flex;  
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.create-form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.create-form input {
+    padding: 10px;
+    margin-bottom: -10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+
+}
+
+.team-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.single-team {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+.button-container {
+    padding-top: 10px;
+    display: grid;
+    gap: 10px;
+    color: white;
+}
+
+.view-button {
+    padding: 10px;
+}
+
+.view-button:hover{
+    cursor: pointer;
+    background-color: rgba(0, 255, 0, 0.632);
+}
+
+.delete-button {
+    padding: 10px;
+}
+
+.delete-button:hover {
+    cursor: pointer;
+    background-color: rgba(255, 0, 0, 0.571);
+}
+
+
+
+.whole-container {
+    padding: 20px 40px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 100px;
+}
+
+.left-container {
+    width: 600px;
+}
+
+.task-create-form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    margin-bottom: 30px;
+}
+
+.task-create-form textarea {
+    padding: 10px;
+    margin-bottom: -10px;
+    border-radius: 8px;
+    border: px solid #ccc;
+    font-size: 14px;
+    max-width: 100%;
+
+}
+
+.tasks-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.single-task-box {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: -15px;
+}
+
+.single-task-box button {
+    padding: 5px;
+}
+
+.single-task-box button:hover {
+    background-color: rgba(89, 255, 0, 0.527);
+}
+
+.members-container {
+    margin-top: 20px;
+    width: 400px;            
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+
+
+.invite-container button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #929292;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.invite-container a {
+    margin-top: 10px;
+}

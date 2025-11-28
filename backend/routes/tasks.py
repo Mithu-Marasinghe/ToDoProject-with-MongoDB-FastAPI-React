@@ -3,7 +3,7 @@ from database import db
 from models import Task, DeleteTask
 from bson import ObjectId
 
-router = APIRouter(prefix="/tasks", tags=["Auth"])
+router = APIRouter(prefix="/tasks", tags=["Tasks"])
 
 @router.post("/createTask")
 async def createTask(task: Task):
